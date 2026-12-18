@@ -1,6 +1,6 @@
 {
   "name": "dsh-web-search-extra",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Extra DSH web_search providers: SearXNG (with an optional model-written answer), Claude via Claude Code, and Auto (logic in Go: dsh-model-settings)",

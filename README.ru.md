@@ -79,7 +79,7 @@ DSH загружает плагины как модули Node.js, а стран
 
 ## Требования
 
-* DSH 0.2.1 или новее (проверено на 0.2.1-rc.5) и его Node.js (22+).
+* DSH 0.2.1 или новее (проверено на 0.2.1-rc.5 и 0.2.2-rc.5) и его Node.js (22+).
 * Go 1.22+ для сборки программы — на машине с DSH или на любой другой (см. ниже).
 * `pnpm` в `PATH` при `dsh plugin add` (команда передаёт работу pnpm).
 * Для поиска через SearXNG — свой SearXNG с включённым форматом JSON (см. [SearXNG](#searxng)).
@@ -87,6 +87,8 @@ DSH загружает плагины как модули Node.js, а стран
   На машине без браузера лучше годовой токен `claude setup-token` (вход `claude /login` истекает через несколько
   недель): `CLAUDE_CODE_OAUTH_TOKEN=…` в `~/.dsh/.env` для этих плагинов и в `env` файла `~/.claude/settings.json`
   для сабагентов Claude (DSH убирает переменные с именами вида `*TOKEN*` из окружения запускаемых процессов).
+
+Версия 1.0.1 проверена на DSH 0.2.2-rc.5. В DSH 0.2.2 у `tool-subagent` ключ `modelSelectionSettings` заменён на `modelSelection` и `modelDiscovery`, у `tool-subagent-control` появился `interrupt: false`, у `tool-fs` — `applyPatch: false`, а у интерфейса самого DSH появился свой русский язык. Плагины от этих ключей не зависят: они находят запись `tool-subagent` с `provider: spawn` (верхнего уровня или внутри пресета агента) и меняют только её `agentOptions`, а также `disabled` у `tool-subagent-claude-code`; остальной текст патча профиля остаётся байт в байт. Пресеты агента принадлежат DSH, поэтому пресет, скопированный из старой версии, после обновления надо сверить со штатным `presets/standard.patch.yml` из пакета `@deepseek-ai/dsh-web-app`.
 
 ## Установка
 

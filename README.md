@@ -79,7 +79,7 @@ stays JavaScript.
 
 ## Requirements
 
-* DSH 0.2.1 or newer (tested with 0.2.1-rc.5) and its Node.js (22+).
+* DSH 0.2.1 or newer (tested with 0.2.1-rc.5 and 0.2.2-rc.5) and its Node.js (22+).
 * Go 1.22+ to build the program — on the DSH machine or on any other (see below).
 * `pnpm` on `PATH` when running `dsh plugin add` (it forwards to pnpm).
 * For SearXNG search: a SearXNG instance with the JSON format on (see [SearXNG](#searxng)).
@@ -88,6 +88,15 @@ stays JavaScript.
   expires after a few weeks): put `CLAUDE_CODE_OAUTH_TOKEN=…` into `~/.dsh/.env` for these plugins, and into
   `env` of `~/.claude/settings.json` for Claude subagents (DSH strips variables named like `*TOKEN*` from the
   environment of the processes it starts).
+
+Version 1.0.1 was checked on DSH 0.2.2-rc.5. DSH 0.2.2 replaced `modelSelectionSettings` on
+`tool-subagent` with `modelSelection` and `modelDiscovery`, added `interrupt: false` to
+`tool-subagent-control` and `applyPatch: false` to `tool-fs`, and gave the DSH interface a Russian
+language of its own. The plugins do not depend on those keys: they find the `tool-subagent` row with
+`provider: spawn` (at the top level or inside an agent preset) and change only its `agentOptions`, and
+`disabled` on `tool-subagent-claude-code`; everything else in a profile patch stays byte for byte.
+Agent presets belong to DSH, so a preset copied from an older version has to be compared with
+`presets/standard.patch.yml` of `@deepseek-ai/dsh-web-app` after an upgrade.
 
 ## Install
 

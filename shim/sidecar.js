@@ -24,7 +24,7 @@ import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 
 /** The program version these modules speak to. */
-export const VERSION = '1.0.0'
+export const VERSION = '1.0.1'
 export const REPOSITORY = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const EXE = process.platform === 'win32' ? 'dsh-model-settings.exe' : 'dsh-model-settings'
 const RESTART_PAUSE_MS = 5000

@@ -1,6 +1,6 @@
 {
   "name": "dsh-model-defaults",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "DSH Web settings page: one default model for every profile, DeepSeek off switch, web search provider and subagent model (logic in Go: dsh-model-settings)",
